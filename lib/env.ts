@@ -9,6 +9,7 @@ const envSchema = z.object({
   CRON_SECRET: z.string().min(1),
   APP_URL: z.url(),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+  IPO_PROVIDER_URL:z.string()
 });
 
 export const env = envSchema.parse(process.env);

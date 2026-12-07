@@ -1,9 +1,9 @@
 import axios from "axios";
-import { prisma } from "./db";
+import { env } from "./env";
 import { IPOResponseDTO } from "./ipo.types";
 import { log } from "./logger";
+import { prisma } from "./db";
 import { sendMail } from "./mailer";
-import { env } from "./env";
 
 interface IPO {
   title: string;
@@ -11,7 +11,7 @@ interface IPO {
 }
 
 export async function fetchIposFromProvider(): Promise<IPO[]> {
-  const url = "https://nepalipaisa.com/api/GetIpos";
+  const url = env.IPO_PROVIDER_URL;
 
   const response = await axios.get<IPOResponseDTO>(url);
   const data = response.data;
@@ -32,7 +32,6 @@ export async function checkIPO() {
     log.info("No IPOs found");
     return ipos;
   }
-
   const subscribers = await prisma.subscriber.findMany({
     where: { status: "CONFIRMED" },
     select: { email: true, unsubscribeToken: true },
